@@ -7,6 +7,9 @@
 Android側はJavaの薄い殻（ファイル受け取り・全画面・音量キーなど）だけです。
 同じ `www/` をそのままWEB版（PWA）としても公開できます。
 
+- WEB版: https://nishikawa-jokiworks.github.io/tategaki-viewer/
+- Android版APK: GitHub Releases からダウンロードできます
+
 ## 機能
 
 - 青空文庫txt（Shift_JIS / UTF-8自動判定）と配布zipの直接読み込み
