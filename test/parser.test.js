@@ -13,16 +13,19 @@ assert.strictEqual(tokensPlain(toks), '漢字と漢字');
 
 // 青空文庫ヘッダ・フッタ・見出し・改ページ・注記
 const book = parseAozora(SAMPLE_TEXT, 'sample.txt');
-assert.strictEqual(book.title, '縦書きの試作');
-assert.strictEqual(book.author, 'ゾラック');
+assert.strictEqual(book.title, '吾輩は猫である');
+assert.strictEqual(book.author, '夏目漱石');
 const types = book.blocks.map((b) => b.type);
 assert.ok(types.includes('h'), '見出しがある');
 assert.ok(types.includes('break'), '改ページがある');
 const allText = book.blocks.map((b) => tokensPlain(b.tokens)).join('');
-assert.ok(!allText.includes('底本'), 'フッタが落ちている');
+assert.ok(allText.includes('底本は「夏目漱石全集1」'), '底本クレジットが残っている');
 assert.ok(!allText.includes('記号について'), 'ヘッダ説明が落ちている');
 assert.ok(!allText.includes('［＃'), '注記が落ちている');
-assert.ok(allText.includes('タリホー'), '本文が残っている');
+assert.ok(allText.includes('吾輩は猫である。名前はまだ無い'), '本文が残っている');
+assert.ok(allText.includes('青空文庫『吾輩は猫である』図書カード'), 'リンク文がある');
+const linkTok = book.blocks.flatMap((b) => b.tokens).find((t) => t.t === 'link');
+assert.ok(linkTok && linkTok.href === 'https://www.aozora.gr.jp/cards/000148/card789.html', 'リンク先');
 
 // 注記・外字
 const b2 = parseAozora('題\n著者\n----------\n説明\n----------\n本文※［＃「木＋春」］です［＃傍点］。\n底本：x', 'x.txt');

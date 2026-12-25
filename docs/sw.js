@@ -1,7 +1,7 @@
 'use strict';
 /* 縦書きビューアー WEB版: オフラインでも開けるようにアプリ本体を保存する。
    版を上げたら CACHE の名前も上げること。 */
-const CACHE = 'tategaki-viewer-pages-v1.7';
+const CACHE = 'tategaki-viewer-pages-v1.8';
 const ASSETS = [
   './',
   'index.html',
