@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>縦書きビューアー</title>
+<meta name="description" content="青空文庫・txtファイルを縦書きで読むビューアー。提供：ヨキワークス（joki-works.com）">
+<meta name="theme-color" content="#f7f1e1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="縦書きビューアー">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body data-theme="kinari">
+<div id="app">
+  <div id="clock" aria-label="現在時刻"></div>
+  <header id="topbar" class="bar">
+    <div id="book-title">縦書きビューアー</div>
+    <div class="bar-buttons">
+      <button id="btn-toc" type="button" hidden>目次</button>
+      <button id="btn-open" type="button">開く</button>
+      <button id="btn-settings" type="button" aria-label="設定">Aa</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <article id="page" aria-label="本文"></article>
+    <div id="tap-next" class="tap-zone" aria-label="次のページ"></div>
+    <div id="tap-center" class="tap-zone" aria-label="メニュー"></div>
+    <div id="tap-prev" class="tap-zone" aria-label="前のページ"></div>
+  </main>
+
+  <footer id="bottombar" class="bar">
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <div id="page-info">- / -</div>
+  </footer>
+
+  <section id="settings" class="sheet" hidden>
+    <div class="sheet-head">
+      <strong>読みの設定</strong>
+      <button id="btn-settings-close" type="button">閉じる</button>
+    </div>
+    <label class="row">
+      <span>文字の大きさ</span>
+      <span class="stepper">
+        <button id="font-minus" type="button">小</button>
+        <span id="font-value"></span>
+        <button id="font-plus" type="button">大</button>
+      </span>
+    </label>
+    <label class="row">
+      <span>行間</span>
+      <span class="stepper">
+        <button id="lh-minus" type="button">狭い</button>
+        <span id="lh-value"></span>
+        <button id="lh-plus" type="button">広い</button>
+      </span>
+    </label>
+    <div class="row">
+      <span>背景</span>
+      <span class="segmented" id="theme-seg">
+        <button type="button" data-theme="kinari">生成り</button>
+        <button type="button" data-theme="white">白</button>
+        <button type="button" data-theme="night">夜</button>
+      </span>
+    </div>
+    <div class="row">
+      <span>書体</span>
+      <span class="segmented" id="font-seg">
+        <button type="button" data-font="mincho">明朝</button>
+        <button type="button" data-font="gothic">ゴシック</button>
+      </span>
+    </div>
+    <div class="row">
+      <span>この本</span>
+      <span class="stepper">
+        <button id="btn-restart" type="button">最初から読む</button>
+        <button id="btn-sample" type="button">サンプル文</button>
+      </span>
+    </div>
+    <p class="note">青空文庫のtxt（Shift_JIS）と、そのzipをそのまま開けます。最後に読んだ本と場所を覚えるので、閉じて開き直しても続きから読めます。</p>
+    <p class="note provider">提供：ヨキワークス　<a href="https://joki-works.com" target="_blank" rel="noopener">joki-works.com</a></p>
+  </section>
+
+  <section id="toc" class="sheet" hidden>
+    <div class="sheet-head">
+      <strong>目次</strong>
+      <button id="btn-toc-close" type="button">閉じる</button>
+    </div>
+    <div id="toc-list"></div>
+  </section>
+
+  <div id="toast" hidden></div>
+  <input id="file-input" type="file" accept=".txt,.text,.zip,text/plain,application/zip" hidden>
+</div>
+<script src="reader.js"></script>
+</body>
+</html>

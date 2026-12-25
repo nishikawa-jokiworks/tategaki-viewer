@@ -1,0 +1,152 @@
+:root {
+  --bg: #f7f1e1;
+  --ink: #2e2a24;
+  --muted: #8a7f6d;
+  --bar-bg: rgba(247, 241, 225, 0.94);
+  --bar-border: #ddd2ba;
+  --accent: #a44a3f;
+  --sheet-bg: #fffaf0;
+}
+body[data-theme="white"] {
+  --bg: #fdfdfb;
+  --ink: #222222;
+  --muted: #8b8b8b;
+  --bar-bg: rgba(253, 253, 251, 0.94);
+  --bar-border: #e3e3de;
+  --sheet-bg: #ffffff;
+}
+body[data-theme="night"] {
+  --bg: #17181c;
+  --ink: #d8d2c4;
+  --muted: #7d7a72;
+  --bar-bg: rgba(23, 24, 28, 0.94);
+  --bar-border: #33353d;
+  --accent: #c97b6a;
+  --sheet-bg: #22242a;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  overscroll-behavior: none;
+}
+#app { position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+#clock {
+  position: absolute; z-index: 25;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  left: calc(14px + env(safe-area-inset-left, 0px));
+  font-size: 14px; color: var(--muted);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.06em;
+  pointer-events: none; user-select: none;
+}
+
+.bar {
+  position: absolute; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--bar-bg); color: var(--ink);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+#topbar {
+  top: 0; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-left: calc(66px + env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--bar-border);
+  justify-content: space-between;
+}
+#bottombar { bottom: 0; border-top: 1px solid var(--bar-border); }
+body.bars-hidden #topbar { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+body.bars-hidden #bottombar { transform: translateY(110%); opacity: 0; pointer-events: none; }
+#book-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 16px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bar-buttons { display: flex; gap: 8px; flex: none; }
+button {
+  font: inherit; font-size: 14px; color: var(--ink);
+  background: transparent; border: 1px solid var(--bar-border);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+button:active { background: var(--accent); color: #fff; border-color: var(--accent); }
+#progress-track {
+  flex: 1; height: 3px; border-radius: 2px;
+  background: var(--bar-border); overflow: hidden;
+  direction: rtl;
+}
+#progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.2s ease; }
+#page-info { font-size: 13px; color: var(--muted); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+
+#stage { position: absolute; inset: 0; }
+#page {
+  position: absolute; inset: 0;
+  padding: calc(60px + env(safe-area-inset-top, 0px)) 26px calc(52px + env(safe-area-inset-bottom, 0px));
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+  font-size: 19px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  word-break: normal;
+  line-break: strict;
+  hanging-punctuation: allow-end;
+}
+body[data-font="gothic"] #page {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+}
+#page p { margin: 0; text-indent: 1em; }
+#page p.no-indent { text-indent: 0; }
+#page p.blank { text-indent: 0; }
+#page h2 {
+  margin: 0 0 0 1.2em; font-size: 1.35em; font-weight: 700;
+  line-height: 1.7; letter-spacing: 0.08em;
+}
+#page .author {
+  margin: 0 0 0 1em; font-size: 0.95em; color: var(--muted); text-indent: 0;
+}
+#page ruby { ruby-position: over; }
+#page rt { font-size: 0.5em; letter-spacing: 0; }
+#page .tcy { text-combine-upright: all; -webkit-text-combine: horizontal; }
+
+.tap-zone { position: absolute; top: 0; bottom: 0; z-index: 10; }
+#tap-next { left: 0; width: 32%; }
+#tap-center { left: 32%; width: 36%; }
+#tap-prev { right: 0; width: 32%; }
+
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+  max-height: 72vh; max-height: 72dvh; overflow-y: auto;
+  background: var(--sheet-bg); color: var(--ink);
+  border-top: 1px solid var(--bar-border);
+  border-radius: 18px 18px 0 0;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.18);
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--bar-border); font-size: 15px;
+}
+.stepper, .segmented { display: flex; align-items: center; gap: 8px; }
+.stepper span { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+.segmented button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.note { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.note.provider { text-align: center; margin-top: 18px; }
+.note.provider a { color: var(--accent); text-decoration: none; }
+#toc-list button {
+  display: block; width: 100%; text-align: left; border: none; border-radius: 0;
+  border-bottom: 1px solid var(--bar-border); padding: 13px 4px; font-size: 15px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+#toast {
+  position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%);
+  z-index: 40; max-width: 86vw;
+  background: rgba(30, 28, 24, 0.92); color: #f5efe2;
+  padding: 10px 16px; border-radius: 999px; font-size: 14px; text-align: center;
+}
+@media (min-width: 760px) {
+  #page { padding-left: 40px; padding-right: 40px; }
+  .sheet { left: auto; right: 24px; bottom: 24px; width: 380px; border-radius: 18px; border: 1px solid var(--bar-border); }
+}

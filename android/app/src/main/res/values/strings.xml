@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">縦書きビューアー</string>
+    <string name="provider_name">ヨキワークス</string>
+    <string name="provider_site">joki-works.com</string>
+</resources>
