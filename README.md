@@ -22,7 +22,7 @@ Android側はJavaの薄い殻（ファイル受け取り・全画面・音量キ
 - 上下バーなしの全画面＋画面左上に時計表示、真ん中タップでメニュー
 - 他アプリからtxt/zipを開く・共有受け取り、画面常時点灯
 - 権限なし・通信なし。本文と設定は端末内だけに保存されます
-- デフォルト文は夏目漱石「吾輩は猫である」一章（青空文庫、末尾に図書カードへのリンクと底本クレジット付き）
+- WEB版のデフォルト文は夏目漱石「吾輩は猫である」一章（青空文庫、末尾に図書カードへのリンクと底本クレジット付き）。Android版v1.7 APKには含まれません
 
 対応: Android 8.0以上（パッケージ jp.zorac.tategaki）
 
@@ -43,9 +43,9 @@ JDK 17とAndroid SDK（build-tools 34、platform android-34）が必要です。
 `ANDROID_HOME` で変更可）。
 
 ```sh
-VERSION_CODE=9 VERSION_NAME=1.8 ./build-apk.sh   # dist/tategaki-viewer-v1.8.apk
+VERSION_CODE=<コード> VERSION_NAME=<版> ./build-apk.sh   # dist/tategaki-viewer-v<版>.apk
 python3 tools/make-icons.py                      # www/icons/ を生成（初回のみ）
-VERSION_NAME=1.8 ./build-web.sh                  # dist/tategaki-viewer-web-v1.8.zip
+VERSION_NAME=<版> ./build-web.sh                  # dist/tategaki-viewer-web-v<版>.zip
 ```
 
 署名鍵がない場合はデバッグ鍵を自動生成します。配布済みAPKへ
